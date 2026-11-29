@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#650d20">
+<title>Un fin de año especial — Para Jazmin</title>
+<style>
+:root{--wine:#650d20;--wine2:#8f1733;--red:#b51f3c;--pink:#f4d4d9;--cream:#fff0d2;--gold:#d7ad55;--ink:#50101d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(ellipse at top,#9a2942,#650d20 48%,#390713)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#ffe9ae 1px,transparent 1px),radial-gradient(#fff 1px,transparent 1px);background-size:71px 71px,113px 113px;background-position:0 0,31px 42px}
+.wrap{max-width:700px;margin:auto;padding:24px 14px 40px;position:relative}header{text-align:center;padding:14px 0 20px}.eyebrow{font:600 10px Arial;letter-spacing:3px;color:#f5dca5}
+h1{font-size:clamp(26px,7vw,42px);font-weight:500;margin:12px 0 4px;color:#ffe9bd}.name{font-size:clamp(29px,8vw,47px);font-style:italic;margin:0}
+.rule{color:var(--gold);margin:16px}.intro{text-align:center;font:13px/1.5 Arial;color:#f6dfe0;margin:8px auto 20px;max-width:390px}
+.topbar{display:flex;justify-content:space-between;gap:10px;align-items:center;font:12px Arial;margin:0 2px 9px}.topbar button,.btn{border:1px solid #d7ad55;border-radius:20px;background:#74152a;color:#fff0d2;padding:9px 14px;cursor:pointer}
+.track{height:5px;background:#3e0915;border-radius:9px;overflow:hidden;margin-bottom:18px}.fill{height:100%;background:linear-gradient(90deg,#f0c66e,#fff0c5);width:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gift{min-height:92px;border:1px solid #e9cc88;border-radius:7px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 12px #26030b80;background:linear-gradient(135deg,#fff0d2,#e7c99a);color:var(--ink)}
+.gift:nth-child(3n+2){background:linear-gradient(135deg,#f7dce0,#e9b9c3)}.gift:nth-child(3n){background:linear-gradient(135deg,#d02b4a,#8b102b);color:#fff0d2}
+.gift:before,.gift:after{content:"";position:absolute;background:linear-gradient(90deg,#c99a3f,#ffe6a0,#b98a36)}.gift:before{width:10px;height:100%;left:calc(50% - 5px)}.gift:after{height:9px;width:100%;top:calc(50% - 4px)}
+.num{position:absolute;z-index:2;bottom:6px;left:7px;font:bold 17px Georgia}.bow{position:relative;z-index:2;font-size:20px;color:#ffe4a0}
+.gift.locked{filter:saturate(.6) brightness(.7);cursor:not-allowed}.gift.opened{outline:2px solid #f7d58c;outline-offset:-4px}.gift.opened .num:after{content:" ✓";font-size:11px}
+.gift.special{grid-column:span 2;grid-row:span 2;min-height:192px;background:linear-gradient(135deg,#fff0c9,#d9b66d);color:#6b1726}.gift.special .num{font-size:52px;left:14px;bottom:12px}.gift.special .special-label{position:absolute;z-index:2;top:17px;font:bold 10px Arial;letter-spacing:1px}.gift.wide{grid-column:span 2}.gift.tall{grid-row:span 2}
+.hint{text-align:center;color:#f5d8c7;font:11px/1.5 Arial;margin:18px 5px}footer{text-align:center;font-size:12px;color:#e9c4b8;margin-top:24px}
+.panel{background:#fff0d2;color:#551321;border-radius:15px;padding:18px;margin:15px 0;box-shadow:0 12px 35px #25030a88}.panel h2{margin:0 0 12px;font-size:23px}.field{display:grid;gap:5px;margin:10px 0;font:13px Arial}.field input,.field textarea,.field select{padding:10px;border:1px solid #d5b8a0;border-radius:8px;font:14px Arial;width:100%;background:#fffaf0;color:#4b1720}.field textarea{min-height:85px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.hidden{display:none!important}.muted{font:12px/1.5 Arial;color:#7b5360}.giftlist{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.giftlist button{border:1px solid #c69b57;background:#f8e3d4;color:#65142a;border-radius:8px;padding:10px 3px;font:13px Arial;cursor:pointer}.giftlist button.selected{background:#76162c;color:white}
+.overlay{position:fixed;inset:0;background:#16030bc9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.show{display:flex}.modal{width:min(100%,400px);background:linear-gradient(145deg,#fff2d8,#f3d8d0);color:#5a1422;border:2px solid #d9b45e;border-radius:18px;padding:25px 22px;text-align:center;position:relative;max-height:90vh;overflow:auto}.close{position:absolute;right:12px;top:8px;border:0;background:none;color:#702034;font-size:25px;cursor:pointer}.modal .tiny{font:10px Arial;letter-spacing:2px;color:#95672d}.modal h2{font-size:27px;font-weight:500;margin:12px 0}.modal p{font:15px/1.6 Arial;white-space:pre-wrap}.modal img{max-width:100%;max-height:260px;object-fit:contain;border-radius:8px}.modal video{max-width:100%;max-height:260px}.modal a{color:#77172c}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="eyebrow">✦ CALENDARIO DE ADVIENTO ✦</div><h1>Un fin de año especial</h1><p class="name">para Jazmin ♡</p><div class="rule">✧</div></header>
+<p class="intro">Veinticuatro pequeños regalos para hacer especial cada día de diciembre.</p>
+<div class="topbar"><span id="progress">0 de 24 regalos abiertos</span><button id="adminToggle">Acceso administrador</button></div><div class="track"><div class="fill" id="fill"></div></div>
+<section id="calendar" class="grid"></section><p class="hint">Un regalo nuevo cada día. Volvé mañana para descubrir la próxima sorpresa ✨</p>
+<footer>Hecho con cariño, especialmente para vos ♥</footer>
+
+<section id="admin" class="panel hidden">
+<h2>Panel de administración</h2><p class="muted">Iniciá sesión para editar las sorpresas. Solo la cuenta autorizada puede guardar cambios.</p>
+<div id="loginBox">
+<label class="field">Correo del administrador<input id="email" type="email" autocomplete="username" placeholder="tu correo"></label>
+<label class="field">Contraseña<input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña"></label>
+<button class="btn" id="login">Entrar</button> <span id="loginMsg" class="muted"></span>
+</div>
+<div id="editor" class="hidden">
+<div class="row"><strong id="adminWho"></strong><button class="btn" id="logout">Cerrar sesión</button></div>
+<p class="muted">Elegí un día y editá su sorpresa. Para fotos o videos, pegá un enlace público al archivo.</p>
+<div class="giftlist" id="dayPicker"></div>
+<label class="field">Título<input id="giftTitle" maxlength="70" placeholder="Una sorpresa para vos"></label>
+<label class="field">Tipo<select id="giftType"><option value="message">Mensaje</option><option value="image">Imagen</option><option value="video">Video</option><option value="link">Enlace / cupón</option></select></label>
+<label class="field">Mensaje<textarea id="giftMessage" maxlength="1500" placeholder="Escribí aquí la sorpresa..."></textarea></label>
+<label class="field">Enlace de imagen, video o premio (opcional)<input id="giftUrl" type="url" placeholder="https://..."></label>
+<div class="row"><button class="btn" id="saveGift">Guardar regalo</button><span id="saveMsg" class="muted"></span></div>
+<p class="muted">Consejo: probá cada regalo desde la vista del calendario. Los cambios se guardan online.</p>
+</div></section>
+</main>
+<div class="overlay" id="overlay"><div class="modal"><button class="close" id="close">×</button><div class="tiny">UNA SORPRESA PARA VOS</div><div style="font-size:35px">🎁</div><h2 id="modalTitle"></h2><div id="modalBody"></div><button class="btn" id="modalDone">Volver al calendario</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const DAY_COUNT=24, YEAR=2026, MONTH=11;
+const localKey="jazmin-advent-opened-2026";
+let opened=JSON.parse(localStorage.getItem(localKey)||"[]"), gifts={}, selectedDay=1, client=null, session=null;
+const $=id=>document.getElementById(id);
+const configured=window.APP_CONFIG&&APP_CONFIG.supabaseUrl&&APP_CONFIG.supabaseAnonKey&&!APP_CONFIG.supabaseUrl.includes("TU_PROYECTO");
+if(configured&&window.supabase) client=window.supabase.createClient(APP_CONFIG.supabaseUrl,APP_CONFIG.supabaseAnonKey);
+function currentDay(){let now=new Date(), start=new Date(YEAR,MONTH,1);if(now<start)return 0;return Math.min(24,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000)+1)}
+function fallbackGift(day){return {day,title:day===24?"El gran día ♡":`Regalo ${day}`,type:"message",message:day===24?"¡Feliz día 24, Jazmin! Que nunca falten las sorpresas lindas, las risas y los momentos especiales. ❤️":"Esta sorpresa todavía está esperando a que la preparen. ¡Volvé pronto!",media_url:""}}
+async function loadGifts(){if(client){let {data,error}=await client.from("gifts").select("*").order("day");if(!error&&data)data.forEach(g=>gifts[g.day]=g)}}
+function render(){let grid=$("calendar"),available=currentDay();grid.innerHTML="";for(let d=1;d<=24;d++){let b=document.createElement("button"),g=gifts[d]||fallbackGift(d),locked=d>available;b.className="gift"+(d===24?" special":"")+([9,13,20,21].includes(d)?" wide":"")+([3,13].includes(d)?" tall":"")+(opened.includes(d)?" opened":"")+(locked?" locked":"");b.innerHTML=(d===24?'<span class="special-label">EL GRAN DÍA</span>':'')+`<span class="bow">${opened.includes(d)?"✧":"✦"}</span><span class="num">${d}</span>`;b.onclick=()=>showGift(d);grid.appendChild(b)}$("progress").textContent=`${opened.length} de 24 regalos abiertos`;$("fill").style.width=(opened.length/24*100)+"%"}
+function showGift(day){let available=currentDay();if(day>available){openModal("Todavía no…",`Este regalo se desbloquea el ${day} de diciembre. ¡La sorpresa puede esperar un poquito!`);return}let g=gifts[day]||fallbackGift(day);$("modalTitle").textContent=g.title||`Regalo ${day}`;let body=$("modalBody");body.innerHTML="";if(g.message){let p=document.createElement("p");p.textContent=g.message;body.append(p)}if(g.media_url){let url=g.media_url;if(g.type==="image"){let img=document.createElement("img");img.src=url;img.alt="Sorpresa";body.append(img)}else if(g.type==="video"){let v=document.createElement("video");v.src=url;v.controls=true;body.append(v)}else{let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Abrir mi sorpresa";body.append(a)}}openModal("", "");}
+function openModal(title,text){$("modalTitle").textContent=title;$("modalBody").textContent=text;$("overlay").classList.add("show")}
+function closeModal(){$("overlay").classList.remove("show");let day=Number($("modalTitle").dataset.day);if(day&&!opened.includes(day)){opened.push(day);localStorage.setItem(localKey,JSON.stringify(opened));render()}$("modalTitle").dataset.day=""}
+const originalShow=showGift;
+showGift=function(day){let available=currentDay();if(day>available){openModal("Todavía no…",`Este regalo se desbloquea el ${day} de diciembre. ¡Volvé ese día!`);return}let g=gifts[day]||fallbackGift(day);$("modalTitle").dataset.day=day;$("modalTitle").textContent=g.title||`Regalo ${day}`;let body=$("modalBody");body.innerHTML="";if(g.message){let p=document.createElement("p");p.textContent=g.message;body.append(p)}if(g.media_url){if(g.type==="image"){let img=document.createElement("img");img.src=g.media_url;img.alt="Sorpresa";body.append(img)}else if(g.type==="video"){let v=document.createElement("video");v.src=g.media_url;v.controls=true;body.append(v)}else{let a=document.createElement("a");a.href=g.media_url;a.target="_blank";a.rel="noopener";a.textContent="Abrir mi sorpresa";body.append(a)}}$("overlay").classList.add("show")};
+$("close").onclick=closeModal;$("modalDone").onclick=closeModal;$("overlay").onclick=e=>{if(e.target===$("overlay"))closeModal()};
+$("adminToggle").onclick=()=>$("admin").classList.toggle("hidden");
+function showEditor(){ $("loginBox").classList.toggle("hidden",!!session);$("editor").classList.toggle("hidden",!session);$("adminWho").textContent=session?.user?.email||""; }
+$("login").onclick=async()=>{if(!client){$("loginMsg").textContent="Primero configurá Supabase en config.js.";return}let {data,error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMsg").textContent=error.message;return}session=data.session;showEditor();};
+$("logout").onclick=async()=>{await client?.auth.signOut();session=null;showEditor()};
+function buildPicker(){let p=$("dayPicker");p.innerHTML="";for(let d=1;d<=24;d++){let b=document.createElement("button");b.textContent=d;b.className=d===selectedDay?"selected":"";b.onclick=()=>selectDay(d);p.append(b)}}
+function selectDay(d){selectedDay=d;buildPicker();let g=gifts[d]||fallbackGift(d);$("giftTitle").value=g.title||"";$("giftType").value=g.type||"message";$("giftMessage").value=g.message||"";$("giftUrl").value=g.media_url||"";$("saveMsg").textContent=`Editando el regalo ${d}`;}
+$("saveGift").onclick=async()=>{if(!session||!client)return;let row={day:selectedDay,title:$("giftTitle").value,type:$("giftType").value,message:$("giftMessage").value,media_url:$("giftUrl").value||null,updated_at:new Date().toISOString()};let {data,error}=await client.from("gifts").upsert(row,{onConflict:"day"}).select().single();if(error){$("saveMsg").textContent="No se pudo guardar: "+error.message;return}gifts[selectedDay]=data;$("saveMsg").textContent="¡Guardado online!";render()};
+async function init(){if(client){let {data}=await client.auth.getSession();session=data.session;await loadGifts()}showEditor();buildPicker();selectDay(1);render()}
+init();
+</script></body></html>
