@@ -80,4 +80,4 @@ function selectDay(d){selectedDay=d;buildPicker();let g=gifts[d]||fallbackGift(d
 $("saveGift").onclick=async()=>{if(!session||!client)return;let row={day:selectedDay,title:$("giftTitle").value,type:$("giftType").value,message:$("giftMessage").value,media_url:$("giftUrl").value||null,updated_at:new Date().toISOString()};let {data,error}=await client.from("gifts").upsert(row,{onConflict:"day"}).select().single();if(error){$("saveMsg").textContent="No se pudo guardar: "+error.message;return}gifts[selectedDay]=data;$("saveMsg").textContent="¡Guardado online!";render()};
 async function init(){if(client){let {data}=await client.auth.getSession();session=data.session;await loadGifts()}showEditor();buildPicker();selectDay(1);render()}
 init();
-</script></body></html>
+</script></body></html>  
