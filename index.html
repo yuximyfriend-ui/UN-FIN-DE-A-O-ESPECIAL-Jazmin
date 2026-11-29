@@ -28,7 +28,7 @@ h1{font-size:clamp(26px,7vw,42px);font-weight:500;margin:12px 0 4px;color:#ffe9b
 <body><main class="wrap">
 <header><div class="eyebrow">✦ CALENDARIO DE ADVIENTO ✦</div><h1>Un fin de año especial</h1><p class="name">para Jazmin ♡</p><div class="rule">✧</div></header>
 <p class="intro">Veinticuatro pequeños regalos para hacer especial cada día de diciembre.</p>
-<div class="topbar"><span id="progress">0 de 24 regalos abiertos</span><button id="adminToggle">Acceso administrador</button></div><div class="track"><div class="fill" id="fill"></div></div>
+<div class="topbar"><span id="progress">0 de 24 regalos abiertos</span><button id="adminToggle" class="hidden">Acceso administrador</button></div><div class="track"><div class="fill" id="fill"></div></div>
 <section id="calendar" class="grid"></section><p class="hint">Un regalo nuevo cada día. Volvé mañana para descubrir la próxima sorpresa ✨</p>
 <footer>Hecho con cariño, especialmente para vos ♥</footer>
 
@@ -41,7 +41,7 @@ h1{font-size:clamp(26px,7vw,42px);font-weight:500;margin:12px 0 4px;color:#ffe9b
 </div>
 <div id="editor" class="hidden">
 <div class="row"><strong id="adminWho"></strong><button class="btn" id="logout">Cerrar sesión</button></div>
-<p class="muted">Elegí un día y editá su sorpresa. Para fotos o videos, pegá un enlace público al archivo.</p>
+<p class="muted">Elegí un día y editá su sorpresa. Para fotos o videos, pegá un enlace público (https://) al archivo.</p>
 <div class="giftlist" id="dayPicker"></div>
 <label class="field">Título<input id="giftTitle" maxlength="70" placeholder="Una sorpresa para vos"></label>
 <label class="field">Tipo<select id="giftType"><option value="message">Mensaje</option><option value="image">Imagen</option><option value="video">Video</option><option value="link">Enlace / cupón</option></select></label>
@@ -55,29 +55,77 @@ h1{font-size:clamp(26px,7vw,42px);font-weight:500;margin:12px 0 4px;color:#ffe9b
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
-const DAY_COUNT=24, YEAR=2026, MONTH=11;
+const DAY_COUNT=24, YEAR=2026, MONTH=11; // MONTH: 0 = enero, 11 = diciembre
+const TALL_DAYS=[3,13,22,23], WIDE_DAYS=[9,13,20,21];
 const localKey="jazmin-advent-opened-2026";
 let opened=JSON.parse(localStorage.getItem(localKey)||"[]"), gifts={}, selectedDay=1, client=null, session=null;
 const $=id=>document.getElementById(id);
 const configured=window.APP_CONFIG&&APP_CONFIG.supabaseUrl&&APP_CONFIG.supabaseAnonKey&&!APP_CONFIG.supabaseUrl.includes("TU_PROYECTO");
 if(configured&&window.supabase) client=window.supabase.createClient(APP_CONFIG.supabaseUrl,APP_CONFIG.supabaseAnonKey);
-function currentDay(){let now=new Date(), start=new Date(YEAR,MONTH,1);if(now<start)return 0;return Math.min(24,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000)+1)}
+
+// Solo se admiten enlaces http(s); cualquier otra cosa (p. ej. javascript:) se descarta
+function safeUrl(u){try{let x=new URL(u);return(x.protocol==="https:"||x.protocol==="http:")?x.href:null}catch(e){return null}}
+
+function currentDay(){let now=new Date(), start=new Date(YEAR,MONTH,1);if(now<start)return 0;return Math.min(DAY_COUNT,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000)+1)}
 function fallbackGift(day){return {day,title:day===24?"El gran día ♡":`Regalo ${day}`,type:"message",message:day===24?"¡Feliz día 24, Jazmin! Que nunca falten las sorpresas lindas, las risas y los momentos especiales. ❤️":"Esta sorpresa todavía está esperando a que la preparen. ¡Volvé pronto!",media_url:""}}
 async function loadGifts(){if(client){let {data,error}=await client.from("gifts").select("*").order("day");if(!error&&data)data.forEach(g=>gifts[g.day]=g)}}
-function render(){let grid=$("calendar"),available=currentDay();grid.innerHTML="";for(let d=1;d<=24;d++){let b=document.createElement("button"),g=gifts[d]||fallbackGift(d),locked=d>available;b.className="gift"+(d===24?" special":"")+([9,13,20,21].includes(d)?" wide":"")+([3,13].includes(d)?" tall":"")+(opened.includes(d)?" opened":"")+(locked?" locked":"");b.innerHTML=(d===24?'<span class="special-label">EL GRAN DÍA</span>':'')+`<span class="bow">${opened.includes(d)?"✧":"✦"}</span><span class="num">${d}</span>`;b.onclick=()=>showGift(d);grid.appendChild(b)}$("progress").textContent=`${opened.length} de 24 regalos abiertos`;$("fill").style.width=(opened.length/24*100)+"%"}
-function showGift(day){let available=currentDay();if(day>available){openModal("Todavía no…",`Este regalo se desbloquea el ${day} de diciembre. ¡La sorpresa puede esperar un poquito!`);return}let g=gifts[day]||fallbackGift(day);$("modalTitle").textContent=g.title||`Regalo ${day}`;let body=$("modalBody");body.innerHTML="";if(g.message){let p=document.createElement("p");p.textContent=g.message;body.append(p)}if(g.media_url){let url=g.media_url;if(g.type==="image"){let img=document.createElement("img");img.src=url;img.alt="Sorpresa";body.append(img)}else if(g.type==="video"){let v=document.createElement("video");v.src=url;v.controls=true;body.append(v)}else{let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Abrir mi sorpresa";body.append(a)}}openModal("", "");}
-function openModal(title,text){$("modalTitle").textContent=title;$("modalBody").textContent=text;$("overlay").classList.add("show")}
-function closeModal(){$("overlay").classList.remove("show");let day=Number($("modalTitle").dataset.day);if(day&&!opened.includes(day)){opened.push(day);localStorage.setItem(localKey,JSON.stringify(opened));render()}$("modalTitle").dataset.day=""}
-const originalShow=showGift;
-showGift=function(day){let available=currentDay();if(day>available){openModal("Todavía no…",`Este regalo se desbloquea el ${day} de diciembre. ¡Volvé ese día!`);return}let g=gifts[day]||fallbackGift(day);$("modalTitle").dataset.day=day;$("modalTitle").textContent=g.title||`Regalo ${day}`;let body=$("modalBody");body.innerHTML="";if(g.message){let p=document.createElement("p");p.textContent=g.message;body.append(p)}if(g.media_url){if(g.type==="image"){let img=document.createElement("img");img.src=g.media_url;img.alt="Sorpresa";body.append(img)}else if(g.type==="video"){let v=document.createElement("video");v.src=g.media_url;v.controls=true;body.append(v)}else{let a=document.createElement("a");a.href=g.media_url;a.target="_blank";a.rel="noopener";a.textContent="Abrir mi sorpresa";body.append(a)}}$("overlay").classList.add("show")};
+
+function render(){
+  let grid=$("calendar"),available=currentDay();grid.innerHTML="";
+  for(let d=1;d<=DAY_COUNT;d++){
+    let b=document.createElement("button"),locked=d>available;
+    b.className="gift"+(d===24?" special":"")+(WIDE_DAYS.includes(d)?" wide":"")+(TALL_DAYS.includes(d)?" tall":"")+(opened.includes(d)?" opened":"")+(locked?" locked":"");
+    b.innerHTML=(d===24?'<span class="special-label">EL GRAN DÍA</span>':'')+`<span class="bow">${opened.includes(d)?"✧":"✦"}</span><span class="num">${d}</span>`;
+    b.onclick=()=>showGift(d);grid.appendChild(b)
+  }
+  $("progress").textContent=`${opened.length} de ${DAY_COUNT} regalos abiertos`;
+  $("fill").style.width=(opened.length/DAY_COUNT*100)+"%"
+}
+
+function openModal(title,text){$("modalTitle").dataset.day="";$("modalTitle").textContent=title;$("modalBody").textContent=text;$("overlay").classList.add("show")}
+function closeModal(){
+  $("overlay").classList.remove("show");
+  let day=Number($("modalTitle").dataset.day);
+  if(day&&!opened.includes(day)){opened.push(day);localStorage.setItem(localKey,JSON.stringify(opened));render()}
+  $("modalTitle").dataset.day=""
+}
+
+function showGift(day){
+  if(day>currentDay()){openModal("Todavía no…",`Este regalo se desbloquea el ${day} de diciembre. ¡Volvé ese día!`);return}
+  let g=gifts[day]||fallbackGift(day);
+  $("modalTitle").dataset.day=day;
+  $("modalTitle").textContent=g.title||`Regalo ${day}`;
+  let body=$("modalBody");body.innerHTML="";
+  if(g.message){let p=document.createElement("p");p.textContent=g.message;body.append(p)}
+  let url=g.media_url?safeUrl(g.media_url):null;
+  if(url){
+    if(g.type==="image"){let img=document.createElement("img");img.src=url;img.alt="Sorpresa";body.append(img)}
+    else if(g.type==="video"){let v=document.createElement("video");v.src=url;v.controls=true;body.append(v)}
+    else{let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Abrir mi sorpresa";body.append(a)}
+  }
+  $("overlay").classList.add("show")
+}
+
 $("close").onclick=closeModal;$("modalDone").onclick=closeModal;$("overlay").onclick=e=>{if(e.target===$("overlay"))closeModal()};
+
+// El acceso de administrador solo aparece si la URL termina en ?admin
+if(new URLSearchParams(location.search).has("admin"))$("adminToggle").classList.remove("hidden");
 $("adminToggle").onclick=()=>$("admin").classList.toggle("hidden");
+
 function showEditor(){ $("loginBox").classList.toggle("hidden",!!session);$("editor").classList.toggle("hidden",!session);$("adminWho").textContent=session?.user?.email||""; }
 $("login").onclick=async()=>{if(!client){$("loginMsg").textContent="Primero configurá Supabase en config.js.";return}let {data,error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMsg").textContent=error.message;return}session=data.session;showEditor();};
 $("logout").onclick=async()=>{await client?.auth.signOut();session=null;showEditor()};
-function buildPicker(){let p=$("dayPicker");p.innerHTML="";for(let d=1;d<=24;d++){let b=document.createElement("button");b.textContent=d;b.className=d===selectedDay?"selected":"";b.onclick=()=>selectDay(d);p.append(b)}}
+function buildPicker(){let p=$("dayPicker");p.innerHTML="";for(let d=1;d<=DAY_COUNT;d++){let b=document.createElement("button");b.textContent=d;b.className=d===selectedDay?"selected":"";b.onclick=()=>selectDay(d);p.append(b)}}
 function selectDay(d){selectedDay=d;buildPicker();let g=gifts[d]||fallbackGift(d);$("giftTitle").value=g.title||"";$("giftType").value=g.type||"message";$("giftMessage").value=g.message||"";$("giftUrl").value=g.media_url||"";$("saveMsg").textContent=`Editando el regalo ${d}`;}
-$("saveGift").onclick=async()=>{if(!session||!client)return;let row={day:selectedDay,title:$("giftTitle").value,type:$("giftType").value,message:$("giftMessage").value,media_url:$("giftUrl").value||null,updated_at:new Date().toISOString()};let {data,error}=await client.from("gifts").upsert(row,{onConflict:"day"}).select().single();if(error){$("saveMsg").textContent="No se pudo guardar: "+error.message;return}gifts[selectedDay]=data;$("saveMsg").textContent="¡Guardado online!";render()};
+$("saveGift").onclick=async()=>{
+  if(!session||!client)return;
+  let rawUrl=$("giftUrl").value.trim(), url=null;
+  if(rawUrl){url=safeUrl(rawUrl);if(!url){$("saveMsg").textContent="El enlace debe empezar con https://";return}}
+  let row={day:selectedDay,title:$("giftTitle").value,type:$("giftType").value,message:$("giftMessage").value,media_url:url,updated_at:new Date().toISOString()};
+  let {data,error}=await client.from("gifts").upsert(row,{onConflict:"day"}).select().single();
+  if(error){$("saveMsg").textContent="No se pudo guardar: "+error.message;return}
+  gifts[selectedDay]=data;$("saveMsg").textContent="¡Guardado online!";render()
+};
 async function init(){if(client){let {data}=await client.auth.getSession();session=data.session;await loadGifts()}showEditor();buildPicker();selectDay(1);render()}
 init();
-</script></body></html>  
+</script></body></html>
